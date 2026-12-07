@@ -33,7 +33,7 @@ jobs:
         - language: python
         - language: actions
     steps:
-    - uses: mongodb-labs/drivers-github-tools/codeql@93fbe45aa64cf4d57ea3198423eb0e46e8cd402d  # v3.1.2
+    - uses: mongodb-labs/drivers-github-tools/codeql@034ec34103f5a8080e19e09af25f0f6b7597bf8a  # v3.2.0
       with:
         language: ${{ matrix.language }}
         ref: ${{ inputs.ref }}
