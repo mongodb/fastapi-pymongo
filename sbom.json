@@ -403,7 +403,7 @@
       "version": "2.50.5"
     },
     {
-      "bom-ref": "pymongo==4.20.1",
+      "bom-ref": "pymongo==4.20.2",
       "description": "PyMongo - the Official MongoDB Python driver",
       "externalReferences": [
         {
@@ -435,9 +435,9 @@
         }
       ],
       "name": "pymongo",
-      "purl": "pkg:pypi/pymongo@4.20.1",
+      "purl": "pkg:pypi/pymongo@4.20.2",
       "type": "library",
-      "version": "4.20.1"
+      "version": "4.20.2"
     },
     {
       "bom-ref": "python-dotenv==1.2.4",
@@ -613,7 +613,7 @@
         "fastapi==0.165.0",
         "pydantic-settings==2.16.3",
         "pydantic==2.14.4",
-        "pymongo==4.20.1"
+        "pymongo==4.20.2"
       ],
       "ref": "fastapi-pymongo==0.1.0a4"
     },
@@ -667,7 +667,7 @@
       "dependsOn": [
         "dnspython==2.9.2"
       ],
-      "ref": "pymongo==4.20.1"
+      "ref": "pymongo==4.20.2"
     },
     {
       "ref": "python-dotenv==1.2.4"
@@ -691,7 +691,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2026-11-21T00:31:23.623211+00:00",
+    "timestamp": "2026-12-07T17:50:16.724746+00:00",
     "tools": {
       "components": [
         {
@@ -788,12 +788,12 @@
           ],
           "name": "cyclonedx-python-lib",
           "type": "library",
-          "version": "11.12.0"
+          "version": "11.14.0"
         }
       ]
     }
   },
-  "serialNumber": "urn:uuid:7b41efaa-bcde-4c18-9f7e-1de906967038",
+  "serialNumber": "urn:uuid:2099e504-3b56-4fb7-8640-db9ebdd94202",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
