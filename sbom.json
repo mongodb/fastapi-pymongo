@@ -149,7 +149,7 @@
       "version": "2.9.2"
     },
     {
-      "bom-ref": "fastapi==0.165.0",
+      "bom-ref": "fastapi==0.165.1",
       "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
       "externalReferences": [
         {
@@ -186,9 +186,9 @@
         }
       ],
       "name": "fastapi",
-      "purl": "pkg:pypi/fastapi@0.165.0",
+      "purl": "pkg:pypi/fastapi@0.165.1",
       "type": "library",
-      "version": "0.165.0"
+      "version": "0.165.1"
     },
     {
       "bom-ref": "fastapi-pymongo==0.1.0a4",
@@ -223,7 +223,7 @@
       "purl": "pkg:pypi/fastapi-pymongo@0.1.0a4"
     },
     {
-      "bom-ref": "idna==3.20",
+      "bom-ref": "idna==3.21",
       "description": "Internationalized Domain Names in Applications (IDNA)",
       "externalReferences": [
         {
@@ -250,12 +250,12 @@
         }
       ],
       "name": "idna",
-      "purl": "pkg:pypi/idna@3.20",
+      "purl": "pkg:pypi/idna@3.21",
       "type": "library",
-      "version": "3.20"
+      "version": "3.21"
     },
     {
-      "bom-ref": "opentelemetry-api==1.45.2",
+      "bom-ref": "opentelemetry-api==1.46.1",
       "description": "OpenTelemetry Python API",
       "externalReferences": [
         {
@@ -277,9 +277,9 @@
         }
       ],
       "name": "opentelemetry-api",
-      "purl": "pkg:pypi/opentelemetry-api@1.45.2",
+      "purl": "pkg:pypi/opentelemetry-api@1.46.1",
       "type": "library",
-      "version": "1.45.2"
+      "version": "1.46.1"
     },
     {
       "bom-ref": "pydantic==2.14.4",
@@ -324,7 +324,7 @@
       "version": "2.14.4"
     },
     {
-      "bom-ref": "pydantic-settings==2.16.3",
+      "bom-ref": "pydantic-settings==2.16.4",
       "description": "Settings management using Pydantic",
       "externalReferences": [
         {
@@ -361,9 +361,9 @@
         }
       ],
       "name": "pydantic-settings",
-      "purl": "pkg:pypi/pydantic-settings@2.16.3",
+      "purl": "pkg:pypi/pydantic-settings@2.16.4",
       "type": "library",
-      "version": "2.16.3"
+      "version": "2.16.4"
     },
     {
       "bom-ref": "pydantic_core==2.50.5",
@@ -597,21 +597,21 @@
     },
     {
       "dependsOn": [
-        "idna==3.20",
+        "idna==3.21",
         "typing_extensions==4.16.0"
       ],
       "ref": "anyio==4.16.0"
     },
     {
       "dependsOn": [
-        "idna==3.20"
+        "idna==3.21"
       ],
       "ref": "dnspython==2.9.2"
     },
     {
       "dependsOn": [
-        "fastapi==0.165.0",
-        "pydantic-settings==2.16.3",
+        "fastapi==0.165.1",
+        "pydantic-settings==2.16.4",
         "pydantic==2.14.4",
         "pymongo==4.20.2"
       ],
@@ -621,23 +621,23 @@
       "dependsOn": [
         "annotated-doc==0.0.7",
         "anyio==4.16.0",
-        "opentelemetry-api==1.45.2",
-        "pydantic-settings==2.16.3",
+        "opentelemetry-api==1.46.1",
+        "pydantic-settings==2.16.4",
         "pydantic==2.14.4",
         "starlette==1.10.0",
         "typing-inspection==0.4.5",
         "typing_extensions==4.16.0"
       ],
-      "ref": "fastapi==0.165.0"
+      "ref": "fastapi==0.165.1"
     },
     {
-      "ref": "idna==3.20"
+      "ref": "idna==3.21"
     },
     {
       "dependsOn": [
         "typing_extensions==4.16.0"
       ],
-      "ref": "opentelemetry-api==1.45.2"
+      "ref": "opentelemetry-api==1.46.1"
     },
     {
       "dependsOn": [
@@ -646,7 +646,7 @@
         "typing-inspection==0.4.5",
         "typing_extensions==4.16.0"
       ],
-      "ref": "pydantic-settings==2.16.3"
+      "ref": "pydantic-settings==2.16.4"
     },
     {
       "dependsOn": [
@@ -675,7 +675,7 @@
     {
       "dependsOn": [
         "anyio==4.16.0",
-        "opentelemetry-api==1.45.2",
+        "opentelemetry-api==1.46.1",
         "typing_extensions==4.16.0"
       ],
       "ref": "starlette==1.10.0"
@@ -691,7 +691,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2026-12-07T17:50:16.724746+00:00",
+    "timestamp": "2026-12-14T15:55:32.044480+00:00",
     "tools": {
       "components": [
         {
@@ -793,7 +793,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:2099e504-3b56-4fb7-8640-db9ebdd94202",
+  "serialNumber": "urn:uuid:fb07257d-8410-4b24-b34e-4fa8c2025547",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
