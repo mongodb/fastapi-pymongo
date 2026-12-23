@@ -28,3 +28,10 @@ def test_uri_is_masked_in_repr_and_dumps():
     assert "hunter2" not in settings.model_dump_json()
     assert "hunter2" not in str(settings.model_dump())
     assert settings.uri.get_secret_value() == "mongodb://user:hunter2@example.com:27017"
+
+
+def test_assigned_uri_is_wrapped_and_masked():
+    settings = MongoSettings(uri="mongodb://localhost:27017")
+    settings.uri = "mongodb://user:hunter2@example.com:27017"
+    assert settings.uri.get_secret_value() == "mongodb://user:hunter2@example.com:27017"
+    assert "hunter2" not in repr(settings)

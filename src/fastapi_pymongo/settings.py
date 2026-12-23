@@ -13,7 +13,9 @@ class MongoSettings(BaseSettings):
             jwt_secret: SecretStr
     """
 
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore", populate_by_name=True)
+    model_config = SettingsConfigDict(
+        env_file=".env", extra="ignore", populate_by_name=True, validate_assignment=True
+    )
 
     uri: SecretStr = Field(
         default=SecretStr("mongodb://localhost:27017"), validation_alias="MONGODB_URI"

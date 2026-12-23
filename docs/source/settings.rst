@@ -44,11 +44,17 @@ file in the current directory):
 Reading the connection string
 -------------------------------
 
-``uri`` is a Pydantic ``SecretStr``, so it is masked (``**********``) when
-settings are printed, logged, or dumped, and in error-reporting tools that
-capture them. Call ``get_secret_value()`` to read the real value::
+``uri`` is a Pydantic ``SecretStr``. Pydantic masks it (``**********``) in
+``repr()``, ``str()`` and ``model_dump_json()``. ``model_dump()`` still returns
+the ``SecretStr`` object, which prints masked but holds the real value, so
+tools that read the object's secret value, or that capture raw environment
+variables or the ``.env`` file, can still see the connection string. Call
+``get_secret_value()`` to read the real value::
 
    settings.uri.get_secret_value()
+
+Assigning to the field (``settings.uri = "mongodb://..."``) is validated, so a
+plain string is wrapped in ``SecretStr`` automatically.
 
 Use ``SecretStr`` for your own secret fields too, as shown below.
 
