@@ -41,6 +41,17 @@ file in the current directory):
 
    settings = MongoSettings()
 
+Reading the connection string
+-------------------------------
+
+``uri`` is a Pydantic ``SecretStr``, so it is masked (``**********``) when
+settings are printed, logged, or dumped, and in error-reporting tools that
+capture them. Call ``get_secret_value()`` to read the real value::
+
+   settings.uri.get_secret_value()
+
+Use ``SecretStr`` for your own secret fields too, as shown below.
+
 Adding your own settings
 --------------------------
 
@@ -50,10 +61,12 @@ prefix handling:
 
 .. code-block:: python
 
+   from pydantic import SecretStr
+
    from fastapi_pymongo import MongoSettings
 
    class Settings(MongoSettings):
-       jwt_secret: str
+       jwt_secret: SecretStr
        debug: bool = False
 
    settings = Settings()

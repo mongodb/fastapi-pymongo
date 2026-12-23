@@ -53,7 +53,7 @@ def app_and_db():
     yield app, settings.database
 
     async def _drop():
-        async with AsyncMongoClient(settings.uri) as cleanup:
+        async with AsyncMongoClient(settings.uri.get_secret_value()) as cleanup:
             await cleanup.drop_database(settings.database)
 
     asyncio.run(_drop())
@@ -98,7 +98,7 @@ def test_stored_id_is_objectid_not_string(client, app_and_db):
     """Python-mode dumps insert a real ObjectId, so reads by id do not 404."""
     _, database = app_and_db
     item_id = client.post("/items", json={"name": "widget"}).json()["_id"]
-    uri = MongoSettings().uri
+    uri = MongoSettings().uri.get_secret_value()
 
     async def _read():
         async with AsyncMongoClient(uri) as raw:

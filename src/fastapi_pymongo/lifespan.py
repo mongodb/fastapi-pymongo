@@ -42,7 +42,7 @@ def mongo_lifespan(
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         client: AsyncMongoClient[dict[str, Any]] = AsyncMongoClient(
-            settings.uri, driver=_DRIVER_METADATA
+            settings.uri.get_secret_value(), driver=_DRIVER_METADATA
         )
         setattr(app.state, _STATE_KEY, client)
         try:

@@ -64,7 +64,7 @@ def beanie_lifespan(
         # reliably reach the server. Only the driver= argument below is
         # guaranteed server-side (see _DRIVER_METADATA in lifespan.py).
         client: AsyncMongoClient[dict[str, Any]] = AsyncMongoClient(
-            settings.uri, driver=_BEANIE_DRIVER_METADATA
+            settings.uri.get_secret_value(), driver=_BEANIE_DRIVER_METADATA
         )
         setattr(app.state, _STATE_KEY, client)
         try:
