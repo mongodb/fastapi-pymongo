@@ -53,8 +53,10 @@ variables or the ``.env`` file, can still see the connection string. Call
 
    settings.uri.get_secret_value()
 
-Assigning to the field (``settings.uri = "mongodb://..."``) is validated, so a
-plain string is wrapped in ``SecretStr`` automatically.
+Assigning a plain string to the field (``settings.uri = "mongodb://..."``)
+wraps it in ``SecretStr`` automatically. Validation errors raised while loading
+settings omit the input values, so a missing field in your subclass does not
+print ``MONGODB_URI``.
 
 Use ``SecretStr`` for your own secret fields too, as shown below.
 
