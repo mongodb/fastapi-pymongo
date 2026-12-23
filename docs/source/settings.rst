@@ -54,9 +54,10 @@ variables or the ``.env`` file, can still see the connection string. Call
    settings.uri.get_secret_value()
 
 Assigning a plain string to the field (``settings.uri = "mongodb://..."``)
-wraps it in ``SecretStr`` automatically. Validation errors raised while loading
-settings omit the input values, so a missing field in your subclass does not
-print ``MONGODB_URI``.
+wraps it in ``SecretStr`` automatically. The text of a validation error omits
+input values, but Pydantic's structured error output includes them by default.
+Use ``exc.errors(include_input=False)`` or ``exc.json(include_input=False)``
+before logging or reporting validation errors.
 
 Use ``SecretStr`` for your own secret fields too, as shown below.
 
