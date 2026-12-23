@@ -41,6 +41,26 @@ file in the current directory):
 
    settings = MongoSettings()
 
+Reading the connection string
+-------------------------------
+
+``uri`` is a Pydantic ``SecretStr``. Pydantic masks it (``**********``) in
+``repr()``, ``str()`` and ``model_dump_json()``. ``model_dump()`` still returns
+the ``SecretStr`` object, which prints masked but holds the real value, so
+tools that read the object's secret value, or that capture raw environment
+variables or the ``.env`` file, can still see the connection string. Call
+``get_secret_value()`` to read the real value::
+
+   settings.uri.get_secret_value()
+
+Assigning a plain string to the field (``settings.uri = "mongodb://..."``)
+wraps it in ``SecretStr`` automatically. The text of a validation error omits
+input values, but Pydantic's structured error output includes them by default.
+Use ``exc.errors(include_input=False)`` or ``exc.json(include_input=False)``
+before logging or reporting validation errors.
+
+Use ``SecretStr`` for your own secret fields too, as shown below.
+
 Adding your own settings
 --------------------------
 
@@ -50,10 +70,12 @@ prefix handling:
 
 .. code-block:: python
 
+   from pydantic import SecretStr
+
    from fastapi_pymongo import MongoSettings
 
    class Settings(MongoSettings):
-       jwt_secret: str
+       jwt_secret: SecretStr
        debug: bool = False
 
    settings = Settings()

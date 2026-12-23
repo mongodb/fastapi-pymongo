@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- **Breaking:** `MongoSettings.uri` is now a `SecretStr`, so the connection
+  string is masked in `repr`, logs, and model dumps. Read it with
+  `settings.uri.get_secret_value()`.
 - Repository moved into the `mongodb` GitHub organization; the homepage,
   issue tracker, and documentation links now point to
   `github.com/mongodb/fastapi-pymongo`.
